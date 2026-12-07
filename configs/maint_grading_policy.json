@@ -1,0 +1,93 @@
+{
+  "policy_name": "missing_field_maint_grading",
+  "policy_version": "1.0.0",
+  "description": "电池遥测缺项场景的维保分级策略：逐指标独立解析、缺项不进该指标车队基线、证据不足/灰区强制待复核、同截止点补齐触发旧分级失效。",
+  "min_core_metrics_for_clear": 3,
+  "critical_gray_fraction": 0.25,
+  "z_extreme": 3.0,
+  "min_baseline_samples": 2,
+  "zscore_clip": 6.0,
+  "metrics": [
+    {
+      "metric": "soh_pct",
+      "label_zh": "电池健康度 SOH",
+      "raw_fields": ["soh_raw", "soh_pct", "soh", "soh_percent"],
+      "unit": "pct",
+      "direction": "lower_worse",
+      "schema_scaling": "soh",
+      "core": true,
+      "physical_range": [20.0, 100.0],
+      "bands": {"watch": 88.0, "warning": 80.0, "critical": 70.0}
+    },
+    {
+      "metric": "dcir_mohm",
+      "label_zh": "直流内阻 DCIR",
+      "raw_fields": ["dcir_raw", "dcir_mohm", "dcir", "internal_resistance"],
+      "unit": "mohm",
+      "direction": "higher_worse",
+      "schema_scaling": "dcir",
+      "core": true,
+      "physical_range": [1.0, 350.0],
+      "bands": {"watch": 40.0, "warning": 55.0, "critical": 80.0}
+    },
+    {
+      "metric": "cell_temp_delta_c",
+      "label_zh": "电芯最大温差",
+      "raw_fields": ["cell_temp_delta_c", "temp_delta_c", "max_cell_temp_delta"],
+      "unit": "celsius",
+      "direction": "higher_worse",
+      "schema_scaling": "none",
+      "core": true,
+      "physical_range": [0.0, 45.0],
+      "bands": {"watch": 6.0, "warning": 9.0, "critical": 12.0}
+    },
+    {
+      "metric": "cell_imbalance_mv",
+      "label_zh": "电芯压差",
+      "raw_fields": ["cell_imbalance_mv", "cell_imbalance", "imbalance_mv"],
+      "unit": "mv",
+      "direction": "higher_worse",
+      "schema_scaling": "none",
+      "core": true,
+      "physical_range": [0.0, 500.0],
+      "bands": {"watch": 25.0, "warning": 40.0, "critical": 60.0}
+    },
+    {
+      "metric": "fast_charge_ratio",
+      "label_zh": "历史快充占比",
+      "raw_fields": ["fast_charge_raw", "fast_charge_ratio", "fast_charge"],
+      "unit": "ratio",
+      "direction": "higher_worse",
+      "schema_scaling": "fast_charge",
+      "core": false,
+      "physical_range": [0.0, 1.0],
+      "bands": {"watch": 0.6, "warning": 0.75, "critical": 0.9}
+    },
+    {
+      "metric": "daily_mileage_km",
+      "label_zh": "日均行驶里程",
+      "raw_fields": ["daily_mileage_km", "mileage_km", "daily_mileage"],
+      "unit": "km",
+      "direction": "higher_worse",
+      "schema_scaling": "none",
+      "core": false,
+      "physical_range": [0.0, 5000.0],
+      "bands": {"watch": 250.0, "warning": 350.0, "critical": 450.0}
+    }
+  ],
+  "routing_by_grade": {
+    "normal": "regular_schedule",
+    "watch": "routine_inspection",
+    "warning": "priority_inspection",
+    "critical": "immediate_inspection",
+    "pending_review": "manual_review"
+  },
+  "routing_labels_zh": {
+    "regular_schedule": "常规排班",
+    "routine_inspection": "常规巡检",
+    "priority_inspection": "优先排检",
+    "immediate_inspection": "立即检修",
+    "manual_review": "人工复核"
+  },
+  "regular_scheduling_allowed_grades": ["normal", "watch"]
+}

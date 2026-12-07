@@ -25,6 +25,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+var/
 target/
 *.o
 *.obj

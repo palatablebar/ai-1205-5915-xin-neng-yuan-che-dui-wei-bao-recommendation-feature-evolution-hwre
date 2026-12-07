@@ -1,0 +1,185 @@
+{
+  "case_suite": "missing_field_maint_grading_2026q4",
+  "description": "电池遥测缺项维保分级场景：初始报文缺字段时凭剩余实测与逐指标车队基线定级；证据不足/灰区标待复核并阻断常规排班；原报文补齐后同一截止点旧分级失效，新回执附分级依据。",
+  "fleet_id": "FLT-MISS-GRADE-01",
+  "cutoff_ts": 1764892800,
+  "grading_policy": {
+    "policy_name": "missing_field_maint_grading",
+    "policy_version": "1.0.0",
+    "min_core_metrics_for_clear": 3,
+    "critical_gray_fraction": 0.25
+  },
+  "alias_links": [
+    {
+      "vin": "MISSVIN0001",
+      "plate": "粤A-M0001",
+      "pack_sn": "CATL-MISS-PK-001",
+      "obd_device_id": "OBD-MISS-001",
+      "source_vendor": "CATL-G3"
+    }
+  ],
+  "fleet_baseline_events": [
+    {
+      "seq_id": "BASE-001", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0001", "plate": "粤A-B0001",
+      "pack_sn": "CATL-BASE-PK-01", "source_vendor": "CATL-G3", "event_ts": 1764374400,
+      "schema_version": "v2", "soh_raw": 95.8, "dcir_raw": 26.2, "fast_charge_raw": 0.30,
+      "cell_temp_delta_c": 3.1, "cell_imbalance_mv": 9.0, "daily_mileage_km": 150.0
+    },
+    {
+      "seq_id": "BASE-002", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0002", "plate": "粤A-B0002",
+      "pack_sn": "CATL-BASE-PK-02", "source_vendor": "CATL-G3", "event_ts": 1764460800,
+      "schema_version": "v2", "soh_raw": 94.6, "dcir_raw": 28.5, "fast_charge_raw": 0.34,
+      "cell_temp_delta_c": 3.8, "cell_imbalance_mv": 11.5, "daily_mileage_km": 170.0
+    },
+    {
+      "seq_id": "BASE-003", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0003", "plate": "粤A-B0003",
+      "pack_sn": "BYD-BASE-PK-03", "source_vendor": "BYD-BMS", "event_ts": 1764547200,
+      "schema_version": "v2", "soh_raw": 93.9, "dcir_raw": 30.1, "fast_charge_raw": 0.38,
+      "cell_temp_delta_c": 4.2, "cell_imbalance_mv": 13.0, "daily_mileage_km": 185.0
+    },
+    {
+      "seq_id": "BASE-004", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0004", "plate": "粤A-B0004",
+      "pack_sn": "BYD-BASE-PK-04", "source_vendor": "BYD-BMS", "event_ts": 1764633600,
+      "schema_version": "v2", "soh_raw": 92.7, "dcir_raw": 31.8, "fast_charge_raw": 0.42,
+      "cell_temp_delta_c": 4.6, "cell_imbalance_mv": 14.2, "daily_mileage_km": 160.0
+    },
+    {
+      "seq_id": "BASE-005", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0005", "plate": "粤A-B0005",
+      "pack_sn": "GOTION-BASE-PK-05", "source_vendor": "GOTION-LFP", "event_ts": 1764720000,
+      "schema_version": "v2", "soh_raw": 91.8, "dcir_raw": 33.4, "fast_charge_raw": 0.46,
+      "cell_temp_delta_c": 5.0, "cell_imbalance_mv": 16.0, "daily_mileage_km": 200.0
+    },
+    {
+      "seq_id": "BASE-006", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0006", "plate": "粤A-B0006",
+      "pack_sn": "GOTION-BASE-PK-06", "source_vendor": "GOTION-LFP", "event_ts": 1764763200,
+      "schema_version": "v2", "soh_raw": 90.9, "dcir_raw": 35.0, "fast_charge_raw": 0.50,
+      "cell_temp_delta_c": 5.3, "cell_imbalance_mv": 17.5, "daily_mileage_km": 210.0
+    },
+    {
+      "seq_id": "BASE-007", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0007", "plate": "粤A-B0007",
+      "pack_sn": "CALB-BASE-PK-07", "source_vendor": "CALB-HV", "event_ts": 1764806400,
+      "schema_version": "v2", "soh_raw": 95.1, "dcir_raw": 27.9, "fast_charge_raw": 0.32,
+      "cell_temp_delta_c": 3.5, "cell_imbalance_mv": 10.5, "daily_mileage_km": 140.0
+    },
+    {
+      "seq_id": "BASE-008", "fleet_id": "FLT-MISS-GRADE-01", "vin": "BASEVIN0008", "plate": "粤A-B0008",
+      "pack_sn": "CALB-BASE-PK-08", "source_vendor": "CALB-HV", "event_ts": 1764849600,
+      "schema_version": "v2", "soh_raw": 92.2, "dcir_raw": 36.4, "fast_charge_raw": 0.55,
+      "cell_temp_delta_c": 5.6, "cell_imbalance_mv": 19.0, "daily_mileage_km": 220.0
+    }
+  ],
+  "initial_messages": [
+    {
+      "seq_id": "MSG-MISS-001",
+      "fleet_id": "FLT-MISS-GRADE-01",
+      "vin": "MISSVIN0001",
+      "plate": "粤A-M0001",
+      "pack_sn": "CATL-MISS-PK-001",
+      "obd_device_id": "OBD-MISS-001",
+      "source_vendor": "CATL-G3",
+      "event_ts": 1764806400,
+      "schema_version": "v2",
+      "soh_raw": 96.2,
+      "daily_mileage_km": 182.0
+    },
+    {
+      "seq_id": "MSG-MISS-002",
+      "fleet_id": "FLT-MISS-GRADE-01",
+      "vin": "MISSVIN0002",
+      "plate": "粤A-M0002",
+      "pack_sn": "BYD-MISS-PK-002",
+      "source_vendor": "BYD-BMS",
+      "event_ts": 1764810000,
+      "schema_version": "v2",
+      "soh_raw": 71.5,
+      "dcir_raw": 77.0,
+      "fast_charge_raw": 0.78,
+      "cell_temp_delta_c": 10.2,
+      "cell_imbalance_mv": 45.0,
+      "daily_mileage_km": 210.0
+    },
+    {
+      "seq_id": "MSG-MISS-003",
+      "fleet_id": "FLT-MISS-GRADE-01",
+      "vin": "MISSVIN0003",
+      "plate": "粤A-M0003",
+      "pack_sn": "CALB-MISS-PK-003",
+      "source_vendor": "CALB-HV",
+      "event_ts": 1764813600,
+      "schema_version": "v2",
+      "soh_raw": 63.4
+    }
+  ],
+  "supplemented_messages": [
+    {
+      "seq_id": "MSG-MISS-001",
+      "fleet_id": "FLT-MISS-GRADE-01",
+      "vin": "MISSVIN0001",
+      "plate": "粤A-M0001",
+      "pack_sn": "CATL-MISS-PK-001",
+      "obd_device_id": "OBD-MISS-001",
+      "source_vendor": "CATL-G3",
+      "event_ts": 1764806400,
+      "schema_version": "v2",
+      "soh_raw": 96.2,
+      "dcir_raw": 78.5,
+      "fast_charge_raw": 0.92,
+      "cell_temp_delta_c": 12.8,
+      "cell_imbalance_mv": 68.0,
+      "odometer_km": 51200.0,
+      "daily_mileage_km": 182.0
+    },
+    {
+      "seq_id": "MSG-MISS-002",
+      "fleet_id": "FLT-MISS-GRADE-01",
+      "vin": "MISSVIN0002",
+      "plate": "粤A-M0002",
+      "pack_sn": "BYD-MISS-PK-002",
+      "source_vendor": "BYD-BMS",
+      "event_ts": 1764810000,
+      "schema_version": "v2",
+      "soh_raw": 71.5,
+      "dcir_raw": 77.0,
+      "fast_charge_raw": 0.78,
+      "cell_temp_delta_c": 10.2,
+      "cell_imbalance_mv": 45.0,
+      "daily_mileage_km": 210.0
+    },
+    {
+      "seq_id": "MSG-MISS-003",
+      "fleet_id": "FLT-MISS-GRADE-01",
+      "vin": "MISSVIN0003",
+      "plate": "粤A-M0003",
+      "pack_sn": "CALB-MISS-PK-003",
+      "source_vendor": "CALB-HV",
+      "event_ts": 1764813600,
+      "schema_version": "v2",
+      "soh_raw": 63.4
+    }
+  ],
+  "supplement_request_example": {
+    "fleet_id": "FLT-MISS-GRADE-01",
+    "cutoff_ts": 1764892800,
+    "grade_id": "<stage1 MSG-MISS-001 grade_id>",
+    "supplement": {
+      "completes_seq_id": "MSG-MISS-001",
+      "seq_id": "MSG-MISS-001",
+      "fields": {
+        "dcir_raw": 78.5,
+        "fast_charge_raw": 0.92,
+        "cell_temp_delta_c": 12.8,
+        "cell_imbalance_mv": 68.0,
+        "odometer_km": 51200.0
+      }
+    }
+  },
+  "expected_story": {
+    "MSG-MISS-001_initial": "pending_review",
+    "MSG-MISS-002_initial": "pending_review",
+    "MSG-MISS-003_initial": "critical",
+    "MSG-MISS-001_after_supplement": "critical",
+    "same_cutoff_old_grade_invalidated": true,
+    "pending_routing": "manual_review",
+    "pending_regular_scheduling_allowed": false
+  }
+}

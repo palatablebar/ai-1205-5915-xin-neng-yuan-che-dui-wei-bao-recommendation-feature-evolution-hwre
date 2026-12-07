@@ -21,6 +21,12 @@ from ev_maint_feats.ev_view_version_db import (
     ViewVersionService,
 )
 from ev_maint_feats.fleet_zscore_reducer import FleetZScoreReducerService
+from ev_maint_feats.maint_grading import (
+    GradeDecisionNotFoundError,
+    GradingInputError,
+    GradingPolicy,
+    MaintGradingService,
+)
 from ev_maint_feats.new_fleet_coldstart import (
     NewFleetColdStartService,
     PriorIntervalConflictError,
@@ -35,6 +41,14 @@ ROUTES_CATALOG: tuple[dict[str, str], ...] = (
     {"method": "GET", "path": "/healthz", "summary": "Liveness probe and active view config_hash"},
     {"method": "GET", "path": "/routes", "summary": "Registered HTTP API routes"},
     {"method": "POST", "path": "/api/v1/ev/features/pack", "summary": "Normalize, adapt, reduce, coldstart-blend, assemble, and persist receipts"},
+    {"method": "POST", "path": "/api/v1/ev/grading/evaluate", "summary": "Grade partially-missing battery telemetry with present-only fleet baselines and pending-review rules"},
+    {"method": "POST", "path": "/api/v1/ev/grading/grade", "summary": "Alias of /api/v1/ev/grading/evaluate"},
+    {"method": "POST", "path": "/api/v1/ev/grading/pack", "summary": "Alias of /api/v1/ev/grading/evaluate (fleet feature packaging with grades)"},
+    {"method": "POST", "path": "/api/v1/ev/features/grade", "summary": "Alias of /api/v1/ev/grading/evaluate under the features namespace"},
+    {"method": "POST", "path": "/api/v1/ev/grading/supplement", "summary": "Merge a supplemented original message and re-grade the same cutoff, invalidating the old grade"},
+    {"method": "GET", "path": "/api/v1/ev/grading/decisions/recent", "summary": "Query recent maintenance grade decisions and supersession chain"},
+    {"method": "GET", "path": "/api/v1/ev/grading/recent", "summary": "Alias of /api/v1/ev/grading/decisions/recent"},
+    {"method": "GET", "path": "/api/v1/ev/grading/decisions/active", "summary": "Query the active grade for fleet/vehicle/cutoff"},
     {"method": "POST", "path": "/api/v1/ev/view/evolve", "summary": "Optimistic-lock view schema evolution and config_hash broadcast"},
     {"method": "POST", "path": "/api/v1/ev/view/rollback", "summary": "Optimistic-lock view rollback and cache invalidation"},
     {"method": "GET", "path": "/api/v1/ev/receipts/recent", "summary": "Query recent feature pack lineage receipts"},
@@ -63,6 +77,7 @@ class EvMaintPipelineEngine:
         priors_data: list[dict[str, Any]] | None = None,
         allowed_vendors: list[str] | None = None,
         min_samples_for_empirical: int = 15,
+        grading_policy: GradingPolicy | dict[str, Any] | None = None,
     ) -> None:
         self.db = EvWalDatabase(resolve_db_path(db_path))
         self.view_service = ViewVersionService(self.db, auto_bootstrap=True)
@@ -75,6 +90,7 @@ class EvMaintPipelineEngine:
         )
         self.assembler = VectorAssemblerService()
         self.receipts = FeatureReceiptService(self.db)
+        self.grading = MaintGradingService(db=self.db, policy=grading_policy)
 
         # Register 3 downstream observers for config_hash propagation
         self.view_service.register_observer(self.soh_adapter)
@@ -86,6 +102,7 @@ class EvMaintPipelineEngine:
         root = find_project_root()
         policies_path = root / "configs" / "ev_maint_policies.json"
         priors_path = root / "sample_data" / "fleet_coldstart_priors.json"
+        grading_policy_path = root / "configs" / "maint_grading_policy.json"
 
         allowed_vendors: list[str] | None = None
         min_samples = 15
@@ -98,11 +115,16 @@ class EvMaintPipelineEngine:
         if priors_path.is_file():
             priors = load_json_file(priors_path).get("priors")
 
+        grading_policy: GradingPolicy | None = None
+        if grading_policy_path.is_file():
+            grading_policy = GradingPolicy.from_mapping(load_json_file(grading_policy_path))
+
         return cls(
             db_path=db_path,
             priors_data=priors,
             allowed_vendors=allowed_vendors,
             min_samples_for_empirical=min_samples,
+            grading_policy=grading_policy,
         )
 
     def pack_features(self, payload: Mapping[str, Any]) -> dict[str, Any]:
@@ -137,6 +159,26 @@ class EvMaintPipelineEngine:
             view_binding=self.view_service.get_active_binding(),
         )
         stored_receipts = self.receipts.record_feature_pack(pack, snapshot, coldstart_est)
+
+        # M8 missing-field tolerant grading: runs on the RAW messages so that a
+        # missing metric never drops the rest of the measured data (M1's strict
+        # whole-event quarantine is intentionally not used for this path). Scope
+        # to the packed fleet, mirroring M3's fleet filter.
+        fleet_raw_events = [
+            event
+            for event in raw_events
+            if isinstance(event, Mapping)
+            and str(event.get("fleet_id") or fleet_id).strip() == fleet_id
+        ]
+        grading_run = self.grading.evaluate_payload(
+            {
+                "fleet_id": fleet_id,
+                "cutoff_ts": cutoff_ts,
+                "telemetry_events": fleet_raw_events,
+                "alias_links": alias_links,
+                "grading_policy": payload.get("grading_policy"),
+            }
+        )
 
         export_info = None
         if receipt_out:
@@ -176,6 +218,7 @@ class EvMaintPipelineEngine:
                 "blended_soh_pct": coldstart_est.blended_soh_pct,
                 "cache_hit": coldstart_est.cache_hit,
             },
+            "maint_grading": grading_run.to_dict(),
             "feature_pack": {
                 "batch_size": pack.batch_size,
                 "max_single_batch_diff": pack.max_single_batch_diff,
@@ -193,6 +236,33 @@ class EvMaintPipelineEngine:
             "receipt_ids": [r.receipt_id for r in stored_receipts],
             "receipt_export": export_info,
         }
+
+    def grade_missing_telemetry(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+        """Run M8 missing-field tolerant grading and return the full receipt run."""
+        return self.grading.evaluate_payload(payload).to_dict()
+
+    def supplement_missing_telemetry(self, payload: Mapping[str, Any]) -> dict[str, Any]:
+        """Merge a supplemented original message, re-grade same cutoff, invalidate old."""
+        return self.grading.supplement_payload(payload).to_dict()
+
+    def query_grade_decisions(
+        self,
+        limit: int = 20,
+        fleet_id: str | None = None,
+        status: str | None = None,
+    ) -> dict[str, Any]:
+        rows = self.grading.recent_decisions(limit=limit, fleet_id=fleet_id, status=status)
+        return {
+            "count": len(rows),
+            "policy_hash": self.grading.policy.policy_hash,
+            "decisions": [row.to_dict() for row in rows],
+        }
+
+    def query_active_grade(
+        self, fleet_id: str, vehicle_id: str, cutoff_ts: int
+    ) -> dict[str, Any]:
+        decision = self.grading.active_decision(fleet_id, vehicle_id, cutoff_ts)
+        return {"decision": decision.to_dict() if decision else None}
 
     def evolve_view(self, payload: Mapping[str, Any]) -> dict[str, Any]:
         """Evolve active view version with optimistic revision check and broadcast config_hash."""
@@ -300,6 +370,27 @@ def make_http_handler(engine: EvMaintPipelineEngine) -> type[BaseHTTPRequestHand
                     },
                 )
                 return
+            if path in (
+                "/api/v1/ev/grading/decisions/recent",
+                "/api/v1/ev/grading/recent",
+            ):
+                limit = int((qs.get("limit") or ["20"])[0])
+                fleet_id = (qs.get("fleet_id") or [None])[0]
+                status = (qs.get("status") or [None])[0]
+                self._send_json(
+                    HTTPStatus.OK,
+                    engine.query_grade_decisions(limit=limit, fleet_id=fleet_id, status=status),
+                )
+                return
+            if path == "/api/v1/ev/grading/decisions/active":
+                fleet_id = (qs.get("fleet_id") or [""])[0]
+                vehicle_id = (qs.get("vehicle_id") or [""])[0]
+                cutoff_ts = int((qs.get("cutoff_ts") or ["0"])[0])
+                self._send_json(
+                    HTTPStatus.OK,
+                    engine.query_active_grade(fleet_id=fleet_id, vehicle_id=vehicle_id, cutoff_ts=cutoff_ts),
+                )
+                return
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "path": path})
 
         def do_POST(self) -> None:
@@ -309,6 +400,17 @@ def make_http_handler(engine: EvMaintPipelineEngine) -> type[BaseHTTPRequestHand
                 if path == "/api/v1/ev/features/pack":
                     self._send_json(HTTPStatus.OK, engine.pack_features(body))
                     return
+                if path in (
+                    "/api/v1/ev/grading/evaluate",
+                    "/api/v1/ev/grading/grade",
+                    "/api/v1/ev/grading/pack",
+                    "/api/v1/ev/features/grade",
+                ):
+                    self._send_json(HTTPStatus.OK, engine.grade_missing_telemetry(body))
+                    return
+                if path == "/api/v1/ev/grading/supplement":
+                    self._send_json(HTTPStatus.OK, engine.supplement_missing_telemetry(body))
+                    return
                 if path == "/api/v1/ev/view/evolve":
                     self._send_json(HTTPStatus.OK, engine.evolve_view(body))
                     return
@@ -316,11 +418,13 @@ def make_http_handler(engine: EvMaintPipelineEngine) -> type[BaseHTTPRequestHand
                     self._send_json(HTTPStatus.OK, engine.rollback_view(body))
                     return
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "not_found", "path": path})
+            except GradeDecisionNotFoundError as exc:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "grade_decision_not_found", "detail": str(exc)})
             except OptimisticLockConflictError as exc:
                 self._send_json(HTTPStatus.CONFLICT, {"error": "optimistic_lock_conflict", "detail": str(exc)})
             except ConfigHashMismatchError as exc:
                 self._send_json(HTTPStatus.CONFLICT, {"error": "config_hash_mismatch", "detail": str(exc)})
-            except (ViewNotFoundError, PriorIntervalConflictError, ValueError, json.JSONDecodeError) as exc:
+            except (ViewNotFoundError, PriorIntervalConflictError, GradingInputError, ValueError, json.JSONDecodeError) as exc:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "bad_request", "detail": str(exc)})
 
     return EvMaintRequestHandler
