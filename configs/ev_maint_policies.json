@@ -1,0 +1,32 @@
+{
+  "coldstart_policy": {
+    "min_samples_for_empirical": 15,
+    "prior_strength_k": 10.0,
+    "fallback_hierarchy": [
+      "fleet_empirical",
+      "chemistry_climate_duty",
+      "chemistry_climate",
+      "global_ev_prior"
+    ],
+    "default_global_prior_v2": {
+      "soh_pct": 91.5,
+      "dcir_mohm": 34.2,
+      "fast_charge_ratio": 0.38,
+      "cell_temp_delta_c": 4.8,
+      "daily_mileage_km": 165.0,
+      "prior_workorder_rate": 0.12
+    }
+  },
+  "temporal_window_policy": {
+    "default_lookback_seconds": 7776000,
+    "strict_cutoff_inclusive": true,
+    "quarantine_future_workorders": true
+  },
+  "normalization_policy": {
+    "allowed_vendors": ["BYD-BMS", "CATL-G3", "GOTION-LFP", "CALB-HV"],
+    "soh_pct_bounds": [20.0, 100.0],
+    "dcir_mohm_bounds": [1.0, 350.0],
+    "fast_charge_ratio_bounds": [0.0, 1.0],
+    "cell_temp_delta_c_bounds": [0.0, 45.0]
+  }
+}

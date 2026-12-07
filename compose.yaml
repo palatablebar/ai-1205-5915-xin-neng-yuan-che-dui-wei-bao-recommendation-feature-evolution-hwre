@@ -1,0 +1,27 @@
+services:
+  ev-maint-feats:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-18715}:8000"
+    environment:
+      PORT: "8000"
+      EV_DB_PATH: "/app/var/ev_maint_feats.db"
+    volumes:
+      - ev_maint_var:/app/var
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  ev_maint_var:

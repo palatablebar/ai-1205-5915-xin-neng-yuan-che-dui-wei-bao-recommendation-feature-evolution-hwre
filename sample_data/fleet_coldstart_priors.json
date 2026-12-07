@@ -1,0 +1,79 @@
+{
+  "priors": [
+    {
+      "prior_id": "PRI-NCM811-SUBTROP-RIDE-V1",
+      "tier": "chemistry_climate_duty",
+      "cohort_key": "NCM811|subtropical_humid|ride_hailing_high",
+      "schema_version": "v1",
+      "effective_from": 1704067200,
+      "effective_to": 1798761600,
+      "prior_strength": 12.0,
+      "mean_soh": 0.885,
+      "mean_dcir": 0.036,
+      "mean_fast_charge": 58.0,
+      "mean_temp_delta_c": 5.5,
+      "mean_daily_mileage_km": 230.0,
+      "workorder_rate": 0.16
+    },
+    {
+      "prior_id": "PRI-NCM811-SUBTROP-RIDE-V2",
+      "tier": "chemistry_climate_duty",
+      "cohort_key": "NCM811|subtropical_humid|ride_hailing_high",
+      "schema_version": "v2",
+      "effective_from": 1735689600,
+      "effective_to": 1830297600,
+      "prior_strength": 12.0,
+      "mean_soh": 88.5,
+      "mean_dcir": 36.0,
+      "mean_fast_charge": 0.58,
+      "mean_temp_delta_c": 5.5,
+      "mean_daily_mileage_km": 230.0,
+      "workorder_rate": 0.16
+    },
+    {
+      "prior_id": "PRI-LFP-TEMPERATE-DELIVERY-V2",
+      "tier": "chemistry_climate_duty",
+      "cohort_key": "LFP|temperate_basin|urban_delivery",
+      "schema_version": "v2",
+      "effective_from": 1735689600,
+      "effective_to": 1830297600,
+      "prior_strength": 10.0,
+      "mean_soh": 94.2,
+      "mean_dcir": 26.8,
+      "mean_fast_charge": 0.31,
+      "mean_temp_delta_c": 3.4,
+      "mean_daily_mileage_km": 145.0,
+      "workorder_rate": 0.08
+    },
+    {
+      "prior_id": "PRI-LFP-TEMPERATE-BASE-V2",
+      "tier": "chemistry_climate",
+      "cohort_key": "LFP|temperate_basin",
+      "schema_version": "v2",
+      "effective_from": 1735689600,
+      "effective_to": 1830297600,
+      "prior_strength": 8.0,
+      "mean_soh": 93.6,
+      "mean_dcir": 28.0,
+      "mean_fast_charge": 0.33,
+      "mean_temp_delta_c": 3.8,
+      "mean_daily_mileage_km": 150.0,
+      "workorder_rate": 0.09
+    },
+    {
+      "prior_id": "PRI-GLOBAL-EV-V2",
+      "tier": "global_ev_prior",
+      "cohort_key": "GLOBAL",
+      "schema_version": "v2",
+      "effective_from": 1704067200,
+      "effective_to": 1893456000,
+      "prior_strength": 6.0,
+      "mean_soh": 91.5,
+      "mean_dcir": 34.2,
+      "mean_fast_charge": 0.38,
+      "mean_temp_delta_c": 4.8,
+      "mean_daily_mileage_km": 165.0,
+      "workorder_rate": 0.12
+    }
+  ]
+}

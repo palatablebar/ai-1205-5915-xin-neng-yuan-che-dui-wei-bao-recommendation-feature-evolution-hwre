@@ -1,0 +1,183 @@
+{
+  "dataset_id": "ev_bms_telemetry_2026Q4",
+  "cutoff_ts": 1764892800,
+  "alias_links": [
+    {
+      "vin": "LNBSCU3H2NT104821",
+      "plate": "粤B-D81920",
+      "pack_sn": "CATL-PK-2409-0018",
+      "obd_device_id": "OBD-SZ-8812",
+      "source_vendor": "CATL-G3"
+    },
+    {
+      "vin": "LNBSCU3H2NT104821",
+      "plate": "粤B-D81920",
+      "pack_sn": "CATL-PK-2409-0018-REV",
+      "obd_device_id": "OBD-SZ-8812",
+      "source_vendor": "CATL-G3"
+    },
+    {
+      "vin": "LGXCE4CB4P0291734",
+      "plate": "沪A-F55109",
+      "pack_sn": "BYD-BLADE-2501-0442",
+      "obd_device_id": "OBD-SH-3309",
+      "source_vendor": "BYD-BMS"
+    },
+    {
+      "vin": "LSGKE52H9RW017382",
+      "plate": "京A-D30917",
+      "pack_sn": "GOTION-LFP-2503-0115",
+      "obd_device_id": "OBD-BJ-1204",
+      "source_vendor": "GOTION-LFP"
+    },
+    {
+      "vin": "LVVDB21B8SC082419",
+      "plate": "川A-D77261",
+      "pack_sn": "CALB-HV-2508-0093",
+      "obd_device_id": "OBD-CD-5501",
+      "source_vendor": "CALB-HV"
+    }
+  ],
+  "fleet_profiles": {
+    "FLT-SZ-RIDE-01": {
+      "chemistry_type": "NCM811",
+      "climate_zone": "subtropical_humid",
+      "duty_cycle": "ride_hailing_high",
+      "onboarded_ts": 1704067200
+    },
+    "FLT-CD-LOGISTICS-NEW": {
+      "chemistry_type": "LFP",
+      "climate_zone": "temperate_basin",
+      "duty_cycle": "urban_delivery",
+      "onboarded_ts": 1764288000
+    }
+  },
+  "telemetry_events": [
+    {
+      "seq_id": "EVT-1001",
+      "fleet_id": "FLT-SZ-RIDE-01",
+      "vin": "LNBSCU3H2NT104821",
+      "plate": "粤B-D81920",
+      "pack_sn": "CATL-PK-2409-0018",
+      "source_vendor": "CATL-G3",
+      "event_ts": 1764633600,
+      "schema_version": "v1",
+      "soh_raw": 0.874,
+      "dcir_raw": 0.0365,
+      "fast_charge_raw": 62.5,
+      "cell_temp_delta_c": 5.4,
+      "cell_imbalance_mv": 18.0,
+      "odometer_km": 114200.0,
+      "daily_mileage_km": 248.0,
+      "ambient_temp_c": 26.5
+    },
+    {
+      "seq_id": "EVT-1002",
+      "fleet_id": "FLT-SZ-RIDE-01",
+      "vin": "",
+      "plate": "粤B-D81920",
+      "pack_sn": "CATL-PK-2409-0018-REV",
+      "source_vendor": "CATL-G3",
+      "event_ts": 1764720000,
+      "schema_version": "v1",
+      "soh_raw": 0.871,
+      "dcir_raw": 0.0372,
+      "fast_charge_raw": 64.0,
+      "cell_temp_delta_c": 5.8,
+      "cell_imbalance_mv": 19.5,
+      "odometer_km": 114460.0,
+      "daily_mileage_km": 260.0,
+      "ambient_temp_c": 27.1
+    },
+    {
+      "seq_id": "EVT-1003",
+      "fleet_id": "FLT-SZ-RIDE-01",
+      "vin": "LGXCE4CB4P0291734",
+      "plate": "沪A-F55109",
+      "pack_sn": "BYD-BLADE-2501-0442",
+      "source_vendor": "BYD-BMS",
+      "event_ts": 1764763200,
+      "schema_version": "v2",
+      "soh_raw": 93.2,
+      "dcir_raw": 29.4,
+      "fast_charge_raw": 0.41,
+      "cell_temp_delta_c": 3.6,
+      "cell_imbalance_mv": 11.2,
+      "odometer_km": 68410.0,
+      "daily_mileage_km": 192.0,
+      "ambient_temp_c": 16.4
+    },
+    {
+      "seq_id": "EVT-1004",
+      "fleet_id": "FLT-SZ-RIDE-01",
+      "vin": "LSGKE52H9RW017382",
+      "plate": "京A-D30917",
+      "pack_sn": "GOTION-LFP-2503-0115",
+      "source_vendor": "GOTION-LFP",
+      "event_ts": 1764806400,
+      "schema_version": "v2",
+      "soh_raw": 84.5,
+      "dcir_raw": 44.8,
+      "fast_charge_raw": 0.72,
+      "cell_temp_delta_c": 7.9,
+      "cell_imbalance_mv": 28.4,
+      "odometer_km": 149300.0,
+      "daily_mileage_km": 280.0,
+      "ambient_temp_c": 4.2
+    },
+    {
+      "seq_id": "EVT-1005",
+      "fleet_id": "FLT-CD-LOGISTICS-NEW",
+      "vin": "LVVDB21B8SC082419",
+      "plate": "川A-D77261",
+      "pack_sn": "CALB-HV-2508-0093",
+      "source_vendor": "CALB-HV",
+      "event_ts": 1764849600,
+      "schema_version": "v2",
+      "soh_raw": 96.4,
+      "dcir_raw": 24.1,
+      "fast_charge_raw": 0.28,
+      "cell_temp_delta_c": 2.9,
+      "cell_imbalance_mv": 8.5,
+      "odometer_km": 12450.0,
+      "daily_mileage_km": 132.0,
+      "ambient_temp_c": 14.0
+    },
+    {
+      "seq_id": "EVT-1006-FUTURE",
+      "fleet_id": "FLT-SZ-RIDE-01",
+      "vin": "LNBSCU3H2NT104821",
+      "plate": "粤B-D81920",
+      "pack_sn": "CATL-PK-2409-0018",
+      "source_vendor": "CATL-G3",
+      "event_ts": 1765065600,
+      "schema_version": "v2",
+      "soh_raw": 79.0,
+      "dcir_raw": 59.0,
+      "fast_charge_raw": 0.85,
+      "cell_temp_delta_c": 11.2,
+      "cell_imbalance_mv": 42.0,
+      "odometer_km": 115900.0,
+      "daily_mileage_km": 310.0,
+      "ambient_temp_c": 28.0
+    }
+  ],
+  "work_orders": [
+    {
+      "workorder_id": "WO-2025-8812",
+      "fleet_id": "FLT-SZ-RIDE-01",
+      "vin": "LSGKE52H9RW017382",
+      "created_ts": 1763596800,
+      "fault_code": "BMS_CELL_IMBALANCE_WARN",
+      "severity": 0.78
+    },
+    {
+      "workorder_id": "WO-2026-FUTURE-LEAK",
+      "fleet_id": "FLT-SZ-RIDE-01",
+      "vin": "LNBSCU3H2NT104821",
+      "created_ts": 1765152000,
+      "fault_code": "THERMAL_COOLANT_REPLACE",
+      "severity": 0.95
+    }
+  ]
+}

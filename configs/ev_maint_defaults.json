@@ -1,0 +1,21 @@
+{
+  "service_name": "ev_maint_feats",
+  "default_view_name": "ev_maint_soh_view",
+  "initial_version": {
+    "version_tag": "v1",
+    "scale_mode": "fraction_v1",
+    "soh_bin_edges": [0.0, 0.7, 0.8, 0.9, 1.01],
+    "dcir_unit": "ohm",
+    "fast_charge_unit": "percent_0_100"
+  },
+  "evolved_v2_template": {
+    "version_tag": "v2",
+    "scale_mode": "percentage_v2",
+    "soh_bin_edges": [0.0, 65.0, 75.0, 82.0, 88.0, 94.0, 100.1],
+    "dcir_unit": "mohm",
+    "fast_charge_unit": "ratio_0_1"
+  },
+  "feature_vector_dim": 12,
+  "numerical_equivalence_tol": 1e-6,
+  "wal_busy_timeout_ms": 5000
+}

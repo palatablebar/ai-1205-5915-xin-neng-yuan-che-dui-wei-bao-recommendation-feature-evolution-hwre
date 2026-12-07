@@ -1,0 +1,109 @@
+{
+  "case_suite": "dirty_degraded_ev_maint",
+  "cutoff_ts": 1764892800,
+  "empty_batch_events": [],
+  "malformed_telemetry": [
+    {
+      "seq_id": "BAD-EMPTY-ID",
+      "fleet_id": "FLT-DIRTY-01",
+      "vin": "   ",
+      "plate": "",
+      "pack_sn": "",
+      "source_vendor": "UNKNOWN-BMS",
+      "event_ts": 1764633600,
+      "schema_version": "v2",
+      "soh_raw": 91.0,
+      "dcir_raw": 30.0,
+      "fast_charge_raw": 0.4,
+      "cell_temp_delta_c": 4.0,
+      "cell_imbalance_mv": 12.0,
+      "odometer_km": 5000.0,
+      "daily_mileage_km": 110.0
+    },
+    {
+      "seq_id": "BAD-NAN-SOH",
+      "fleet_id": "FLT-DIRTY-01",
+      "vin": "LNBSCU3H2NT999999",
+      "plate": "浙A-D00001",
+      "pack_sn": "CATL-ERR-01",
+      "source_vendor": "CATL-G3",
+      "event_ts": 1764633700,
+      "schema_version": "v2",
+      "soh_raw": "NaN",
+      "dcir_raw": -5.0,
+      "fast_charge_raw": 1.8,
+      "cell_temp_delta_c": 4.2,
+      "cell_imbalance_mv": 15.0,
+      "odometer_km": -120.0,
+      "daily_mileage_km": 95.0
+    }
+  ],
+  "zero_variance_fleet": [
+    {
+      "seq_id": "ZV-01",
+      "fleet_id": "FLT-CONST-01",
+      "vin": "LGXCE4CB4P0000001",
+      "plate": "粤A-F10001",
+      "pack_sn": "BYD-CONST-01",
+      "source_vendor": "BYD-BMS",
+      "event_ts": 1764633600,
+      "schema_version": "v2",
+      "soh_raw": 92.0,
+      "dcir_raw": 31.5,
+      "fast_charge_raw": 0.35,
+      "cell_temp_delta_c": 4.1,
+      "cell_imbalance_mv": 10.0,
+      "odometer_km": 32000.0,
+      "daily_mileage_km": 150.0
+    },
+    {
+      "seq_id": "ZV-02",
+      "fleet_id": "FLT-CONST-01",
+      "vin": "LGXCE4CB4P0000002",
+      "plate": "粤A-F10002",
+      "pack_sn": "BYD-CONST-02",
+      "source_vendor": "BYD-BMS",
+      "event_ts": 1764720000,
+      "schema_version": "v2",
+      "soh_raw": 92.0,
+      "dcir_raw": 31.5,
+      "fast_charge_raw": 0.35,
+      "cell_temp_delta_c": 4.1,
+      "cell_imbalance_mv": 10.0,
+      "odometer_km": 32150.0,
+      "daily_mileage_km": 150.0
+    }
+  ],
+  "conflicting_priors": [
+    {
+      "prior_id": "PRI-CONFLICT-A",
+      "tier": "chemistry_climate",
+      "cohort_key": "LFP|temperate_basin",
+      "schema_version": "v2",
+      "effective_from": 1735689600,
+      "effective_to": 1767225600,
+      "prior_strength": 10.0,
+      "mean_soh": 93.0,
+      "mean_dcir": 27.5,
+      "mean_fast_charge": 0.32,
+      "mean_temp_delta_c": 3.5,
+      "mean_daily_mileage_km": 140.0,
+      "workorder_rate": 0.09
+    },
+    {
+      "prior_id": "PRI-CONFLICT-B",
+      "tier": "chemistry_climate",
+      "cohort_key": "LFP|temperate_basin",
+      "schema_version": "v2",
+      "effective_from": 1751328000,
+      "effective_to": 1798761600,
+      "prior_strength": 10.0,
+      "mean_soh": 94.0,
+      "mean_dcir": 26.5,
+      "mean_fast_charge": 0.30,
+      "mean_temp_delta_c": 3.3,
+      "mean_daily_mileage_km": 145.0,
+      "workorder_rate": 0.08
+    }
+  ]
+}

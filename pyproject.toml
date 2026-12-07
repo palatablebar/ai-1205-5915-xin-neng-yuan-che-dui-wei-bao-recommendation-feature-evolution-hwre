@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ev-maint-feats"
+version = "0.1.0"
+description = "EV fleet maintenance recommendation feature evolution compatibility and cold-start fallback engine"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
